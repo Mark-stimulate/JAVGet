@@ -9,7 +9,7 @@ JAVGet 是基于 [Satoing/NASSAV](https://github.com/Satoing/NASSAV) 修改的�
 - Git、Python 3.11 或更新版和 FFmpeg。只使用命令行时不需要安装 Go 或 Node.js。
 - 从 [m3u8-Downloader-Go](https://github.com/Greyh4t/m3u8-Downloader-Go) 按操作系统和 CPU 架构获取可执行文件：Windows 文件放在 `tools/m3u8-Downloader-Go.exe`，Linux 文件放在 `tools/m3u8-Downloader-Go`。
 - 仓库没有打包上述第三方程序，请从可信来源获取并遵守其许可。
-- 网页功能还需要 Go 1.22.6+、Node.js 和 npm。Go 后端依赖 SQLite 的 CGO 驱动，编译机器须有 C 编译器（`gcc`）且启用 CGO；Windows 可使用提供 gcc 的工具链，并将其加入 PATH。
+- 网页功能还需要 Go 1.22.6+、Node.js 22（CI 使用的版本）和 npm。Go 后端依赖 SQLite 的 CGO 驱动，编译时需要可用的 C 编译器（如 `gcc`）并启用 CGO。Windows 可将提供 `gcc` 的工具链加入 PATH。
 
 ## Windows 部署与命令行使用
 
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 Copy-Item cfg\configs.json.example cfg\configs.json
 ```
 
-仓库为私有时，克隆需要已获授权的 GitHub 账号。若 PowerShell 阻止激活脚本，可按 Windows 的本地策略处理；也可以使用虚拟环境里的 Python 执行命令。
+若 PowerShell 阻止激活脚本，可用虚拟环境里的 `.\.venv\Scripts\python.exe` 安装依赖和运行命令。
 
 放好 `tools\m3u8-Downloader-Go.exe`。FFmpeg 可放在 `tools\ffmpeg.exe`，或安装后确保 `ffmpeg` 命令在 PATH 中可用。编辑 `cfg\configs.json`：例如 `"SavePath": "D:/JAVGet/media"`，Windows 的 JSON 路径可以使用正斜杠。按需填写 `Proxy`，不使用代理则填空字符串。
 
@@ -132,7 +132,7 @@ npm run dev
 
 ## Docker
 
-仓库中的 Dockerfile 仅构建命令行下载器，并非完整网页服务。镜像工作目录为 `/JAVGet`，实际配置文件与媒体、数据库目录需要在运行时挂载。使用前请按自己的环境配置并测试挂载。
+仓库中的 [`dockerfile`](dockerfile) 用于构建命令行下载器镜像。镜像工作目录为 `/JAVGet`，在运行时挂载配置文件、媒体目录和数据库目录。
 
 ## 已知限制
 
